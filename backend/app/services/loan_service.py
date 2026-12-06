@@ -33,10 +33,14 @@ class LoanService:
         due_at = payload.due_at or (today + timedelta(days=14))
 
         if due_at <= today:
-            raise DomainError("Due date must be in the future", field="due_at")
+            raise DomainError(
+                "Due date must be in the future", field="due_at", status_code=422
+            )
         if due_at > today + timedelta(days=60):
             raise DomainError(
-                "Due date cannot be more than 60 days ahead", field="due_at"
+                "Due date cannot be more than 60 days ahead",
+                field="due_at",
+                status_code=422,
             )
 
         loan = Loan(
