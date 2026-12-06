@@ -32,9 +32,10 @@ services:
   frontend:
     build: ./frontend
     environment:
-      VITE_API_URL: http://localhost:8000
+      VITE_API_URL: ${VITE_API_URL}
+      VITE_PORT: ${VITE_PORT}
     ports:
-      - "5173:5173"
+      - "${VITE_PORT}:${VITE_PORT}"
     depends_on:
       - backend
 

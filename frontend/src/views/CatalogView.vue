@@ -66,8 +66,6 @@ watch(
 <template>
   <div>
     <h1>Catalog</h1>
-
-    <!-- Filters -->
     <form @submit.prevent="updateUrl(1)">
       <div>
         <label>Search</label>
@@ -92,8 +90,6 @@ watch(
 
     <p v-if="error">{{ error }}</p>
     <p v-else-if="loading">Loading games...</p>
-
-    <!-- Game List -->
     <ul v-else>
       <li v-for="game in games" :key="game.id">
         <RouterLink :to="`/games/${game.id}`">
@@ -103,8 +99,6 @@ watch(
         </RouterLink>
       </li>
     </ul>
-
-    <!-- Pagination -->
     <div>
       <span>{{ total }} games total</span>
       <button :disabled="page <= 1" @click="updateUrl(page - 1)">Prev</button>
