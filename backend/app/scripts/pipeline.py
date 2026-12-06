@@ -9,6 +9,8 @@ from app.models import Game, GameCategory, Loan
 
 
 class SeedGame(BaseModel):
+    """Validated game record loaded from seed data"""
+
     model_config = ConfigDict(extra="ignore", str_strip_whitespace=True)
 
     sku: str = Field(pattern=r"^ASM-\d{4}$")
@@ -28,6 +30,8 @@ class SeedGame(BaseModel):
 
 
 class SeedLoan(BaseModel):
+    """Validated loan record loaded from seed data"""
+
     model_config = ConfigDict(extra="ignore", str_strip_whitespace=True)
 
     sku: str
