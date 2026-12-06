@@ -23,6 +23,8 @@ services:
       POSTGRES_PORT: ${POSTGRES_PORT}
     ports:
       - "8000:8000"
+    volumes:
+      - ./seed:/seed:ro
     depends_on:
       db:
         condition: service_healthy
