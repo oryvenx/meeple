@@ -18,6 +18,17 @@ class GameUpdate(BaseModel):
     copies_owned: int | None = Field(default=None, ge=0)
 
 
+class GameListParams(BaseModel):
+    """Filters and pagination options for listing games."""
+
+    search: str | None = None
+    category: GameCategory | None = None
+    players: int | None = None
+    available: bool | None = None
+    page: int = 1
+    page_size: int = 10
+
+
 class GameResponse(BaseModel):
     """Game details"""
 
