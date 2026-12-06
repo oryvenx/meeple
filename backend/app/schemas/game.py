@@ -23,10 +23,10 @@ class GameListParams(BaseModel):
 
     search: str | None = None
     category: GameCategory | None = None
-    players: int | None = None
+    players: int | None = Field(default=None, ge=1, le=20)
     available: bool | None = None
-    page: int = 1
-    page_size: int = 10
+    page: int = Field(default=1, ge=1)
+    page_size: int = Field(default=10, ge=1, le=100)
 
 
 class GameResponse(BaseModel):
