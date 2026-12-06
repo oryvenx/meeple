@@ -47,7 +47,7 @@ limit the length of the line and naming convention
 - Part 6 (CR-1: Members): Not implemented within the 3-hour time limit.
 - Planned implementation: Introduce a `members` table with `name` and a unique `normalized_name`,
 add a nullable `member_id` FK on `loans`, backfill `members` so the earliest loan's spelling is
-kept, link existing loans, e, and drop `borrower_name`—with a reversible `downgrade()`
+kept, link existing loans, e, and drop `borrower_name` with a reversible `downgrade()`
 that restores `borrower_name` from `members` before dropping the table.
 
 - Also for the models, I would have used Pydantic for validation as well but it would have been
@@ -62,3 +62,7 @@ more complex and I did not have enough time to do so
 - In the current implementation, both requests read active_count inside separate transactions
 before either commits so both see 1 available copy and both insert a loan. To guarantee
 correctness in PostgreSQL, I would lock the parent games row at the start of the transaction
+
+## How does your frontend know the API URL, and what changes when it is built into static files served by a web server?
+- The frontend reads import.meta.env.VITE_API_URLin src/api.js. When built into static files changing
+the container's VITE_API_URL env won't affect the compiled JS bundle.
